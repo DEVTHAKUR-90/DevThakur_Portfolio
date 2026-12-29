@@ -21,6 +21,7 @@
 I’m Dev Thakur. I build software that helps people transfer files securely, spot exposed secrets and work with data. This portfolio brings together my projects, technical skills and work as a Data Analyst at Snara Vision Tech.
 
 </div>
+
 ## Explore the site
 
 - **Projects** — Search 12 projects by technology, name or feature. Combine search terms with a status filter, share the URL or open a project to read its features and visit its repository.
