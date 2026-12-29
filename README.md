@@ -1,21 +1,26 @@
-# Dev Thakur · Personal portfolio
+<div align="center">
 
 ```text
-+--------------------------------------------------------------------+
-|                                                                    |
-|    DDDD    EEEEE   V   V     D E V   T H A K U R                   |
-|    D   D   E       V   V                                           |
-|    D   D   EEEE    V   V     Cybersecurity   /   Data Analytics    |
-|    D   D   E        V V      Software Development                  |
-|    DDDD    EEEEE     V                                             |
-|                              devthakur.com                         |
-+--------------------------------------------------------------------+
+╔═════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                     ║
+║   ██████╗ ███████╗██╗   ██╗    ████████╗██╗  ██╗ █████╗ ██╗  ██╗██╗   ██╗██████╗    ║
+║   ██╔══██╗██╔════╝██║   ██║    ╚══██╔══╝██║  ██║██╔══██╗██║ ██╔╝██║   ██║██╔══██╗   ║
+║   ██║  ██║█████╗  ██║   ██║       ██║   ███████║███████║█████╔╝ ██║   ██║██████╔╝   ║
+║   ██║  ██║██╔══╝  ╚██╗ ██╔╝       ██║   ██╔══██║██╔══██║██╔═██╗ ██║   ██║██╔══██╗   ║
+║   ██████╔╝███████╗ ╚████╔╝        ██║   ██║  ██║██║  ██║██║  ██╗╚██████╔╝██║  ██║   ║
+║   ╚═════╝ ╚══════╝  ╚═══╝         ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝   ║
+║                                                                                     ║
+║              CYBERSECURITY  •  DATA ANALYTICS  •  SOFTWARE DEVELOPMENT              ║
+║                                    devthakur.com                                    ║
+║                                                                                     ║
+╚═════════════════════════════════════════════════════════════════════════════════════╝
 ```
 
 [Portfolio](https://devthakur.com/) · [Projects](https://devthakur.com/projects) · [Experience](https://devthakur.com/experience) · [Skills](https://devthakur.com/skills) · [CV](https://devthakur.com/cv) · [Contact](https://devthakur.com/contact)
 
 I’m Dev Thakur. I build software that helps people transfer files securely, spot exposed secrets and work with data. This portfolio brings together my projects, technical skills and work as a Data Analyst at Snara Vision Tech.
 
+</div>
 ## Explore the site
 
 - **Projects** — Search 12 projects by technology, name or feature. Combine search terms with a status filter, share the URL or open a project to read its features and visit its repository.
