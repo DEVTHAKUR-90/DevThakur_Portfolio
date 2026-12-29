@@ -1,6 +1,9 @@
 <div align="center">
 
-```text
+<table align="center">
+<tr>
+<td>
+<pre>
 ╔═════════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                     ║
 ║   ██████╗ ███████╗██╗   ██╗    ████████╗██╗  ██╗ █████╗ ██╗  ██╗██╗   ██╗██████╗    ║
@@ -14,13 +17,24 @@
 ║                                    devthakur.com                                    ║
 ║                                                                                     ║
 ╚═════════════════════════════════════════════════════════════════════════════════════╝
-```
+</pre>
+</td>
+</tr>
+</table>
 
-[Portfolio](https://devthakur.com/) · [Projects](https://devthakur.com/projects) · [Experience](https://devthakur.com/experience) · [Skills](https://devthakur.com/skills) · [CV](https://devthakur.com/cv) · [Contact](https://devthakur.com/contact)
-
+<p align="center">
+<a href="https://devthakur.com/"><img src="https://img.shields.io/badge/Portfolio-2563EB?style=for-the-badge" alt="Portfolio"></a>
+<a href="https://devthakur.com/projects"><img src="https://img.shields.io/badge/Projects-7C3AED?style=for-the-badge" alt="Projects"></a>
+<a href="https://devthakur.com/experience"><img src="https://img.shields.io/badge/Experience-DB2777?style=for-the-badge" alt="Experience"></a>
+<a href="https://devthakur.com/skills"><img src="https://img.shields.io/badge/Skills-EA580C?style=for-the-badge" alt="Skills"></a>
+<a href="https://devthakur.com/cv"><img src="https://img.shields.io/badge/CV-16A34A?style=for-the-badge" alt="CV"></a>
+<a href="https://devthakur.com/contact"><img src="https://img.shields.io/badge/Contact-0891B2?style=for-the-badge" alt="Contact"></a>
+</p>
+ 
 I’m Dev Thakur. I build software that helps people transfer files securely, spot exposed secrets and work with data. This portfolio brings together my projects, technical skills and work as a Data Analyst at Snara Vision Tech.
-
+ 
 </div>
+
 
 ## Explore the site
 
