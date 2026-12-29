@@ -1,0 +1,71 @@
+.scroll-progress {
+    position: fixed; inset: 0 0 auto; height: 3px; z-index: 100;
+    pointer-events: none; transform-origin: left; transform: scaleX(0); background: var(--dot);
+}
+.motion-off *, .motion-off *::before, .motion-off *::after, .motion-off dialog::backdrop {
+    animation: none !important; transition: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .js.pageTransitions main { animation: arrive .3s var(--ease); }
+    .menu-toggle[aria-expanded=true] + #page-links { animation: arrive .18s var(--ease); }
+    html:not(.motion-off) .scroll-progress { transition: transform 90ms linear; }
+    .js.popupMotion dialog[open] { animation: popup-in .28s cubic-bezier(.2,.8,.2,1); }
+    .js.popupMotion dialog[open]::backdrop { animation: fade .22s ease-out; }
+    .js.popupMotion dialog[open].closing { animation: popup-out .16s ease-in both; }
+    .js.popupMotion dialog[open].closing::backdrop { animation: fade .16s ease-in reverse both; }
+    .popupMotion .project-panel[open]:not(.closing) .feature-list li {
+        animation: feature-in .28s ease-out .075s backwards;
+    }
+    .popupMotion .project-panel[open]:not(.closing) .feature-list li:nth-child(2) { animation-delay: .115s; }
+    .popupMotion .project-panel[open]:not(.closing) .feature-list li:nth-child(n+3) { animation-delay: .155s; }
+    @media (hover: hover) and (pointer: fine) {
+        .portraitHover .portrait-frame, .portraitHover .portrait-frame img {
+            transition: transform .45s cubic-bezier(.2,.75,.25,1), box-shadow .4s, border-color .4s;
+        }
+        .portraitHover:not(.touch) .portrait-frame:hover {
+            transform: translateY(-3px);
+            border-color: var(--available-border); box-shadow: 0 .625rem 1.75rem #10b5711a;
+        }
+        .portraitHover:not(.touch) .portrait-frame:hover img { transform: scale(1.045); }
+    }
+    /* Capture the final palette without half-completed hover colors. */
+    .theme-reveal *, .theme-reveal *::before, .theme-reveal *::after { transition: none !important; }
+    .theme-reveal .theme-control { view-transition-name: theme-switch; }
+    .theme-reveal::view-transition { pointer-events: none; }
+    .theme-reveal::view-transition-group(*) { animation: none; }
+    .theme-reveal::view-transition-old(root), .theme-reveal::view-transition-new(root) {
+        animation: none; mix-blend-mode: normal;
+    }
+    /* Dark expands from the button. Light returns as the dark surface recedes. */
+    .theme-reveal.dark::view-transition-new(root) {
+        z-index: 1; animation: reveal-theme .56s cubic-bezier(.35,0,.18,1) both;
+    }
+    .theme-reveal:not(.dark)::view-transition-old(root) {
+        z-index: 1; animation: reveal-theme .52s cubic-bezier(.7,0,.65,1) reverse both;
+    }
+    .theme-reveal::view-transition-group(theme-switch) { z-index: 2; }
+    .theme-reveal::view-transition-old(theme-switch) { animation: none; opacity: 0; }
+    .theme-reveal::view-transition-new(theme-switch) {
+        mix-blend-mode: normal; animation: switch-in .4s var(--ease) both;
+    }
+    .theme-reveal:not(.dark)::view-transition-new(theme-switch) { --turn: 28deg; }
+    .theme-fade, .theme-fade :is(body, header, p, article, a, .work-card, .themeToggle, .menu-toggle, #page-links) {
+        transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .pageTransitions .work-card { animation: feature-in .32s .055s var(--ease) backwards; }
+    @media (hover: hover) and (pointer: fine) {
+        :root:not(.touch,.motion-off) :is(.skill, a.contact-card):hover { translate: 0 -2px; }
+    }
+}
+@keyframes switch-in {
+    from { transform: scale(.86) rotate(var(--turn, -28deg)); opacity: .8; }
+    70% { transform: scale(1.04); }
+}
+@keyframes reveal-theme {
+    from { clip-path: circle(0 at var(--origin-x) var(--origin-y)); }
+    to { clip-path: circle(var(--radius) at var(--origin-x) var(--origin-y)); }
+}
+@keyframes popup-in { from { opacity: 0; transform: translateY(12px) scale(.975); } }
+@keyframes popup-out { to { opacity: 0; transform: translateY(6px) scale(.985); } }
+@keyframes feature-in { from { opacity: .15; transform: translateY(4px); } }
+@keyframes arrive { from { opacity: .55; transform: translateY(5px); } }

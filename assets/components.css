@@ -1,0 +1,429 @@
+/* The home page uses the animated shortcuts. Other pages have a compact menu. */
+:root {
+    --bar: 4.625rem;
+    --gutter: clamp(1rem, 4vw, 1.5rem);
+    --ease: cubic-bezier(.2,.75,.25,1);
+    scroll-padding-top: calc(var(--bar) + .75rem);
+}
+main { min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--bar)); }
+.skip-link {
+    position: fixed; left: 1rem; top: 1rem; z-index: 40; padding: .7rem 1rem;
+    color: var(--background); background: var(--foreground); border-radius: .5rem;
+    transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+.site-header {
+    position: relative; z-index: 30;
+    background: var(--background); transition: box-shadow .2s;
+}
+/* A fixed header keeps its controls outside the document's scroll targets. */
+.js body { padding-top: var(--bar); }
+.js .site-header { position: fixed; inset: 0 0 auto; }
+.site-header.scrolled { box-shadow: 0 1px var(--border); }
+.site-nav {
+    position: relative; display: flex; align-items: center; gap: .625rem;
+    max-width: 59rem; padding-inline: var(--gutter); margin: auto; min-height: var(--bar);
+    font-size: .875rem; font-weight: 500;
+}
+.page-home .site-nav { justify-content: flex-end; }
+html:not(.theme-ready) .page-home .site-header { display: none; }
+html.theme-ready:not(.js) .page-home .site-header { position: fixed; inset: 0 0 auto; }
+.back-home { margin-right: auto; position: relative; flex: none; }
+.themeToggle, .menu-toggle {
+    background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+    border-radius: 50%; transition: background-color .2s, border-color .2s;
+}
+.themeToggle:is(:hover, :focus-within), .menu-toggle:is(:hover, [aria-expanded=true]) {
+    background: var(--muted); border-color: var(--highlight);
+}
+html:not(.theme-ready) .theme-control, html:not(.js) .jump-slot { display: none; }
+.back-top { position: fixed; bottom: 1.5rem; right: 1.5rem; }
+@media (min-width: 75.01rem) {
+    .jump-slot { position: absolute; }
+}
+@media (max-width: 75rem) {
+    .js .back-home { margin-right: 0; }
+    .jump-slot { margin-right: auto; flex: none; width: 2.75rem; }
+    .jump-slot .back-top { position: relative; inset: auto; width: 2.75rem; height: 2.75rem; box-shadow: var(--shadow); }
+}
+@media (max-width: 44rem) {
+    :root { --bar: 4rem; }
+}
+.menu-toggle { display: grid; align-content: center; justify-items: center; gap: 5px; width: 44px; height: 44px; }
+.menu-toggle span { width: 18px; height: 2px; background: currentColor; transition: transform .2s var(--ease); }
+.menu-toggle[aria-expanded=true] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.menu-toggle[aria-expanded=true] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.js .menu-toggle[hidden] { display: grid !important; visibility: hidden; }
+#page-links { display: flex; flex-wrap: wrap; gap: .25rem; }
+#page-links a {
+    display: flex; align-items: center; padding: .625rem .8rem; min-height: 2.75rem;
+    color: var(--secondary); border-radius: .625rem; transition: color .18s, background-color .18s;
+}
+#page-links a[aria-current], #page-links a:is(:hover,:focus-visible) {
+    color: var(--foreground); background: var(--muted);
+}
+#page-links a[aria-current] { font-weight: 650; }
+.js #page-links {
+    position: absolute; top: 100%; right: var(--gutter);
+    width: min(16rem, 100% - 2 * var(--gutter));
+    max-height: calc(100vh - var(--bar) - 1rem);
+    max-height: calc(100dvh - var(--bar) - 1rem);
+    overflow-y: auto; overscroll-behavior: contain; padding: .625rem; flex-direction: column; flex-wrap: nowrap;
+    border: 1px solid var(--border); border-radius: .875rem; box-shadow: var(--raised); background: var(--card);
+}
+/* Keep the last two links in reach on short landscape screens. */
+@media (max-height: 22rem) and (min-width: 28rem) {
+    .js #page-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(24rem, 100% - 2 * var(--gutter));
+    }
+}
+.js .menu-toggle[aria-expanded=false] + #page-links { display: none; }
+html:not(.js) .site-nav { flex-wrap: wrap; padding-block: .375rem; }
+
+/* A briefcase with a single highlight passing over it on hover. */
+.work-link, .experience {
+    position: relative; display: inline-flex; justify-content: center; align-items: center; gap: .5rem;
+    white-space: nowrap; min-height: 2.75rem; padding: .5rem .875rem; border-radius: .625rem;
+    overflow: hidden; font-weight: 600; font-size: .875rem;
+    background: var(--available-bg); color: var(--available); border: 1px solid var(--available-border);
+    transition: color .22s, background-color .22s, border-color .22s, box-shadow .22s;
+}
+.work-link::after, .experience::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 28%, #69df9a40 50%, transparent 72%);
+    transform: translateX(-105%);
+}
+.work-link svg, .experience svg { width: 1.0625rem; height: 1.0625rem; transition: transform .28s var(--ease); }
+:is(.work-link,.experience):is(:focus-visible,.pressed), :root:not(.touch) :is(.work-link,.experience):hover {
+    border-color: var(--dot); box-shadow: 0 3px 10px #16a46124;
+}
+@media (prefers-reduced-motion: no-preference) {
+    :is(.work-link,.experience):is(:focus-visible,.pressed)::after, :root:not(.touch) :is(.work-link,.experience):hover::after {
+        animation: work-shine .6s var(--ease);
+    }
+    :root:not(.touch,.motion-off) :is(.work-link,.experience):hover svg {
+        transform: translateY(-1px) rotate(-9deg);
+    }
+}
+@keyframes work-shine { to { transform: translateX(105%); } }
+.experience { margin-top: .75rem; padding-inline: 1.25rem; }
+
+/* Controls share stable hit areas. Animate the artwork inside each control. */
+.back-home { display: block; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; }
+.back-home::before, .back-home::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 50%;
+    border: 2px solid var(--secondary); transition: opacity .25s, transform .4s;
+}
+.back-home::after { border-color: var(--dot); transform: scale(1.3); opacity: 0; }
+.back-home-box { display: flex; width: max-content; transition: transform .4s ease; }
+.back-home-elem { display: grid; width: 48px; height: 48px; place-items: center; }
+.back-home svg { width: 18px; height: 18px; transform: rotate(180deg); fill: currentColor; }
+.back-home:is(:focus-visible,.pressed)::before, :root:not(.touch) .back-home:hover::before { transform: scale(.7); opacity: 0; }
+.back-home:is(:focus-visible,.pressed)::after, :root:not(.touch) .back-home:hover::after { transform: scale(1); opacity: 1; }
+.back-home:is(:focus-visible,.pressed) .back-home-box, :root:not(.touch) .back-home:hover .back-home-box { transform: translateX(-48px); }
+
+.back-top {
+    width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center;
+    color: var(--foreground); border: 1px solid var(--border); background: var(--card);
+    box-shadow: 0 2px 8px #0002, 0 0 0 3px #b4a0ff33; overflow: hidden;
+    transition: width .28s ease, background-color .25s ease;
+    animation: appear .2s ease-out;
+}
+@keyframes appear { from { opacity: 0; } }
+.svgIcon { width: 12px; height: 16px; fill: currentColor; transition: transform .25s; }
+.back-top::before {
+    content: "Back to Top"; position: absolute; color: #1a1a1a;
+    font-size: 13px; white-space: nowrap;
+    opacity: 0; transform: translateY(2rem); transition: opacity .18s, transform .25s;
+}
+@media (min-width: 75.01rem) and (min-height: 24.01rem) {
+    .back-top:is(:focus-visible,.pressed), :root:not(.touch) .back-top:hover { width: 134px; background-color: #b5a0ff; }
+    .back-top:is(:focus-visible,.pressed) .svgIcon, :root:not(.touch) .back-top:hover .svgIcon { transform: translateY(-220%); }
+    .back-top:is(:focus-visible,.pressed)::before, :root:not(.touch) .back-top:hover::before { transform: translateY(0); opacity: 1; }
+}
+
+/* Theme icon follows the root theme from first paint, with reversible rays. */
+.themeToggle { position: relative; display: grid; place-items: center; cursor: pointer; width: 44px; height: 44px; }
+.themeToggleInput { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+.themeToggle:has(.themeToggleInput:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 50%; }
+.themeToggle svg { width: 23px; height: 23px; transform: rotate(40deg); pointer-events: none; transition: transform .4s; }
+.sunMoon, .sunRay { transform-origin: center; transform-box: view-box; transition: transform .35s ease; }
+.sunRay { transform: scale(0); }
+#moon-mask circle { transition: transform .48s cubic-bezier(.41,.64,.32,1.28); }
+.dark .themeToggle svg { transform: rotate(90deg); }
+.dark #moon-mask circle { transform: translate(16px,-3px); }
+.dark .sunMoon { transform: scale(.55); }
+.dark .sunRay { transform: scale(1); }
+.dark .sunRay2 { transition-delay: .04s; }
+.dark .sunRay3 { transition-delay: .08s; }
+.dark .sunRay4 { transition-delay: .12s; }
+.dark .sunRay5 { transition-delay: .16s; }
+.dark .sunRay6 { transition-delay: .2s; }
+
+/* Home links */
+.bio nav a, .buttonpro, .work-heading .bubble-button {
+    display: inline-flex; align-items: center; justify-content: center;
+    position: relative; gap: .5rem; height: 2.75rem; font-weight: 500;
+    font-size: .875rem; line-height: 1.25rem; white-space: nowrap;
+}
+.bio nav a:focus-visible, .buttonpro:focus-visible, .experience:focus-visible { outline-color: var(--ring); }
+.gears { display: grid; place-items: center; }
+.gears svg { grid-area: 1/1; width: 22px; height: 22px; }
+.gears svg + svg { width: 8px; height: 8px; }
+.Projects-Button {
+    border-radius: 10px; padding: 0 1.125rem; color: #fff;
+    background: linear-gradient(120deg, #8145b8, #5c3183);
+    box-shadow: 0 2px 6px #612d911f; transition: box-shadow .25s;
+}
+.Projects-Button:is(:focus-visible,.pressed), :root:not(.touch) .Projects-Button:hover { box-shadow: 0 4px 12px #8145b852; }
+.Projects-Button:is(:focus-visible,.pressed) svg, :root:not(.touch) .Projects-Button:hover svg { animation: spin 2s linear infinite; }
+.Projects-Button:is(:focus-visible,.pressed) svg:first-child, :root:not(.touch) .Projects-Button:hover svg:first-child { animation-direction: reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.github-button {
+    padding: 0 1.125rem; background: linear-gradient(90deg,#1e2939,#000,#101828);
+    background-size: 200% 100%; border-radius: .625rem; color: white; border: 1px solid #4a5565;
+    transition: background-position .25s, color .2s;
+}
+.github-button:is(:focus-visible,.pressed), :root:not(.touch) .github-button:hover {
+    background-position: right; color: #cbd5e1;
+}
+
+/* All three pieces share one timing curve, including when direction reverses. */
+.contact-button {
+    width: 8.5rem; border-radius: .625rem; overflow: hidden;
+    background: var(--muted); background: color-mix(in srgb, var(--foreground) 10%, transparent);
+    box-shadow: inset 0 0 0 1px var(--border); transition: background-color .38s, color .3s;
+}
+.contact-button span {
+    position: absolute;
+    pointer-events: none;
+    transition: transform .34s var(--ease);
+}
+.contact-disc {
+    display: grid; place-items: center; left: .375rem;
+    width: 2rem; height: 2rem; border-radius: .5rem;
+    background: #62dfa3; color: #061c13;
+}
+.contact-disc svg { width: .8rem; height: .8rem; }
+.contact-label { left: 50%; transform: translateX(calc(-50% + 1.125rem)); }
+.contact-disc.contact-end {
+    left: auto; right: .375rem; background: #000; color: white;
+    transform: translateX(2.75rem) rotate(0);
+}
+.contact-button:is(:focus-visible,.pressed), :root:not(.touch) .contact-button:hover { background-color: var(--green); color: #000; }
+.contact-button:is(:focus-visible,.pressed) .contact-label, :root:not(.touch) .contact-button:hover .contact-label {
+    transform: translateX(calc(-50% - 1.125rem));
+}
+.contact-button:is(:focus-visible,.pressed) .contact-disc:first-child, :root:not(.touch) .contact-button:hover .contact-disc:first-child {
+    transform: translateX(-2.75rem) rotate(-45deg);
+}
+.contact-button:is(:focus-visible,.pressed) .contact-end, :root:not(.touch) .contact-button:hover .contact-end {
+    transform: translateX(0) rotate(-45deg);
+}
+
+/* Scramble is decorative. The real Skills label remains available to assistive technology. */
+.buttonpro {
+    letter-spacing: .1rem; padding: 0 20px; border-radius: 6rem; border: 1px solid #38483f;
+    background: black; color: white; box-shadow: 0 2px 6px #18a46526; overflow: hidden;
+    transition: box-shadow .3s, border-color .3s, color .3s;
+}
+.buttonpro span { position: relative; }
+.buttonpro span::before { content: ""; position: absolute; left: 0; background: #000; }
+.buttonpro:is(:focus-visible,.pressed), :root:not(.touch) .buttonpro:hover {
+    box-shadow: 0 2px 12px #18a46559; border-color: #42dc88; color: #76e9a9;
+}
+.buttonpro:is(:focus-visible,.pressed) span::before, :root:not(.touch) .buttonpro:hover span::before {
+    animation: scramble .65s steps(1,end);
+}
+@keyframes scramble {
+    0% { content: "#"; }
+    8% { content: "^{"; }
+    16% { content: "-!$"; }
+    24% { content: "@}#."; }
+    32% { content: "?{4@%"; }
+    40% { content: "=.,^!+"; }
+    48% { content: "S?2@%+"; }
+    56% { content: "Sk{4!}"; }
+    64% { content: "Ski|#:"; }
+    72% { content: "Skil%/"; }
+    80% { content: "Skill#"; }
+    90%, 100% { content: ""; }
+}
+
+/* Repository shortcuts */
+.btn {
+    display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .5rem;
+    background: var(--card); border: 1px solid var(--border); color: var(--secondary);
+    box-shadow: var(--shadow); transition: background-color .2s, color .2s;
+}
+.btn svg { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+.btn:is(:focus-visible,.pressed), :root:not(.touch) .btn:hover { background: var(--muted); color: var(--foreground); }
+.btn:is(:focus-visible,.pressed) svg, :root:not(.touch) .btn:hover svg { transform: scale(1.08) rotate(-8deg); }
+
+/* The CV bubbles stay within the horizontal bounds of the button. */
+.bubble-button {
+    padding: 0 1.25rem; border-radius: .625rem; border: 1px solid #7741be;
+    background: #7134b9; color: #fff;
+    transition: background-color .2s;
+}
+.bubble-button:is(:focus-visible,.pressed), :root:not(.touch) .bubble-button:hover { background: #5c289a; }
+.bio nav a, .buttonpro, .experience, .bubble-button { transition-property: box-shadow, background-color, color, border-color, background-position, scale; }
+
+.bubble-button::before,
+.bubble-button::after {
+    position: absolute;
+    content: '';
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: no-repeat;
+}
+
+.bubble-button:is(:focus-visible, :active, .pressed)::before,
+:root:not(.touch) .bubble-button:hover::before {
+    top: -70%;
+    background-image:
+        radial-gradient(circle, #8847c6 20%, transparent 20%),
+        radial-gradient(circle, transparent 20%, #8847c6 20%, transparent 30%),
+        radial-gradient(circle, #8847c6 20%, transparent 20%),
+        radial-gradient(circle, #8847c6 20%, transparent 20%),
+        radial-gradient(circle, transparent 10%, #8847c6 15%, transparent 20%),
+        radial-gradient(circle, #8847c6 20%, transparent 20%),
+        radial-gradient(circle, #8847c6 20%, transparent 20%),
+        radial-gradient(circle, #8847c6 20%, transparent 20%),
+        radial-gradient(circle, #8847c6 20%, transparent 20%);
+    background-size:
+        10% 10%,
+        20% 20%,
+        15% 15%,
+        20% 20%,
+        18% 18%,
+        10% 10%,
+        15% 15%,
+        10% 10%,
+        18% 18%;
+    background-position: 50% 120%;
+    animation: bubbles-top .6s ease forwards;
+}
+
+@keyframes bubbles-top {
+    0% {
+        background-position:
+            5% 90%,
+            10% 90%,
+            10% 90%,
+            15% 90%,
+            25% 90%,
+            25% 90%,
+            40% 90%,
+            55% 90%,
+            70% 90%;
+    }
+    50% {
+        background-position:
+            0% 80%,
+            0% 20%,
+            10% 40%,
+            20% 0%,
+            30% 30%,
+            22% 50%,
+            50% 50%,
+            65% 20%,
+            90% 30%;
+    }
+    100% {
+        background-position:
+            0% 70%,
+            0% 10%,
+            10% 30%,
+            20% -10%,
+            30% 20%,
+            22% 40%,
+            50% 40%,
+            65% 10%,
+            90% 20%;
+        background-size: 0% 0%;
+    }
+}
+
+.bubble-button:is(:focus-visible, :active, .pressed)::after,
+:root:not(.touch) .bubble-button:hover::after {
+    bottom: -70%;
+    background-image:
+        radial-gradient(circle, #8847c6 20%, transparent 20%),
+        radial-gradient(circle, #8847c6 20%, transparent 20%),
+        radial-gradient(circle, transparent 10%, #8847c6 15%, transparent 20%),
+        radial-gradient(circle, #8847c6 20%, transparent 20%),
+        radial-gradient(circle, #8847c6 20%, transparent 20%),
+        radial-gradient(circle, #8847c6 20%, transparent 20%),
+        radial-gradient(circle, #8847c6 20%, transparent 20%);
+    background-size:
+        15% 15%,
+        20% 20%,
+        18% 18%,
+        20% 20%,
+        15% 15%,
+        20% 20%,
+        18% 18%;
+    background-position: 50% 0%;
+    animation: bubbles-bottom .6s ease forwards;
+}
+
+@keyframes bubbles-bottom {
+    0% {
+        background-position:
+            10% -10%,
+            30% 10%,
+            55% -10%,
+            70% -10%,
+            85% -10%,
+            70% -10%,
+            70% 0%;
+    }
+    50% {
+        background-position:
+            0% 80%,
+            20% 80%,
+            45% 60%,
+            60% 100%,
+            75% 70%,
+            95% 60%,
+            105% 0%;
+    }
+    100% {
+        background-position:
+            0% 90%,
+            20% 90%,
+            45% 70%,
+            60% 110%,
+            75% 80%,
+            95% 70%,
+            110% 10%;
+        background-size: 0% 0%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bubble-button::before,
+    .bubble-button::after {
+        animation: none !important;
+        content: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.motion-off) :is(.bio nav a, .buttonpro, .bubble-button, .btn, .experience) {
+        transition-duration: .22s;
+        transition-timing-function: var(--ease);
+    }
+    :root:not(.motion-off) :is(.bio nav a, .buttonpro, .bubble-button, .experience):is(:active, .pressed) {
+        scale: .975;
+        transition-duration: .1s;
+    }
+}

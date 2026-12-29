@@ -1,0 +1,27 @@
+DirectoryIndex index.php
+RewriteEngine On
+
+# Keep certificate validation available. Only the entry point and public assets
+# may be served from disk. All other requests go through the PHP route table.
+RewriteRule ^\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [L]
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(?:data|includes|pages|docs)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:README\.md|LICENSE|error_log)$ - [F,L,NC]
+RewriteRule (?:~|\.(?:bak|log|sql|zip|ini|env|old|swp|tmp|orig|save|json|lock|tar|gz|7z|rar|key|pem|bkp|backup|dist))$ - [F,L,NC]
+RewriteRule ^index\.php$ - [L]
+RewriteRule ^(?:cv\.pdf|robots\.txt|sitemap\.xml|favicon\.ico|images/[\w-]+\.webp|assets/[\w-]+\.(?:css|js)|assets/fonts/[\w.-]+\.woff2)$ - [L]
+RewriteRule ^ index.php [L]
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|woff2|webp|ico|pdf|xml|txt)$">
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+    <FilesMatch "\.(css|js|woff2)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>
+<IfModule mod_filter.c>
+    <IfModule mod_deflate.c>
+        AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/xml text/plain
+    </IfModule>
+</IfModule>

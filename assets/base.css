@@ -1,0 +1,61 @@
+@font-face{font-family:Geist Mono Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(./fonts/geist-mono-latin-wght-normal.XN7g48iV.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Shared type, palette and layout defaults */
+:root {
+    color-scheme: light;
+    --background: #fff;
+    --foreground: #0a0a0a;
+    --card: #fff;
+    --muted: #f5f5f5;
+    --secondary: #626262;
+    --border: #e5e5e5;
+    --highlight: #c5c5c5;
+    --ring: #365dd6;
+    --green: #05df72;
+    --available: #11643c;
+    --available-bg: #edfbf3;
+    --available-border: #bfe9d1;
+    --dot: #16a461;
+    --shadow: 0 1px 2px rgb(0 0 0 / 6%);
+    --raised: 0 5px 10px -3px rgb(0 0 0 / 15%);
+}
+:root.dark {
+    color-scheme: dark;
+    --background: #0a0a0a;
+    --foreground: #fafafa;
+    --card: #171717;
+    --muted: #262626;
+    --secondary: #b4b4b4;
+    --border: rgb(255 255 255 / 12%);
+    --highlight: #555;
+    --ring: #96daf0;
+    --available: #76e9a9;
+    --available-bg: #0c2118;
+    --available-border: #194b33;
+    --dot: #42dc88;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+    font-family: "Geist Mono Variable", ui-monospace, monospace;
+    font-size: 100%;
+    line-height: 1.5;
+    color: var(--foreground);
+    background: var(--background);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding: 1rem;
+}
+body, h1, h2, h3, p, ul, form { margin: 0; padding: 0; }
+body { overflow-wrap: anywhere; }
+[hidden], dialog:not([open]) { display: none !important; }
+svg, img { display: block; }
+svg { flex: none; width: 1rem; height: 1rem; }
+a, button, input { color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+a { text-decoration: none; }
+button { border: none; padding: 0; background: none; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+h1 { font-size: 3rem; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+h2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -.025em; }
+h3 { font-size: 1rem; font-weight: 600; letter-spacing: -.025em; }
+p { color: var(--secondary); }
+main { margin-inline: auto; }
+.sr-only { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
